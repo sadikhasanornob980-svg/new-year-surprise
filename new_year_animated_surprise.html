@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Year Surprise ✨</title>
+<style>
+*{box-sizing:border-box} 
+body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;
+font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#fff8f3;
+background:radial-gradient(ellipse at 50% 110%,#74314f 0%,#271b3e 48%,#10152b 100%)}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+box-shadow:0 0 10px 2px #ffe8c7;animation:twinkle 2.4s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.glow{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);
+background:#d66b9b;opacity:.24;left:50%;top:48%;transform:translate(-50%,-50%)}
+.card{position:relative;width:min(90vw,520px);padding:34px 24px 30px;text-align:center;
+border:1px solid #ffffff38;border-radius:28px;background:#ffffff12;
+box-shadow:0 20px 70px #0006;backdrop-filter:blur(10px);animation:rise 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.22em;font-size:.72rem;color:#f6c9d6}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,10vw,4.2rem);line-height:1.02;
+margin:15px 0 8px;color:#ffe3d1;text-shadow:0 0 25px #f6a4c5aa;animation:shimmer 3s infinite}
+@keyframes shimmer{0%,100%{text-shadow:0 0 12px #f6a4c566}50%{text-shadow:0 0 30px #ffd7e8}}
+.year{font-size:1.3rem;letter-spacing:.35em;color:#f8c5d7;margin-bottom:20px}
+.flower{font-size:2.2rem;display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+.message{font-size:1rem;line-height:1.9;color:#fff4f1;margin:18px auto;max-width:390px}
+button{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(110deg,#f4b4c9,#ffe0bd);
+color:#48253c;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px #0003}
+.hidden{display:none}.reveal{animation:rise .8s both}
+.foot{font-size:.75rem;color:#e8c8d3;margin-top:22px}
+.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.1}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="glow"></div>
+<main class="card">
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+  <div class="flower">🌸</div>
+  <h1>Happy<br>New Year</h1>
+  <div class="year">2027 ✨</div>
+  <p class="message">নতুন বছরের প্রতিটি দিন তোমার জীবনে নিয়ে আসুক নতুন আশা, আনন্দ আর সুন্দর কিছু মুহূর্ত। তোমার স্বপ্নগুলো ধীরে ধীরে সত্যি হোক, আর প্রতিটি সকাল শুরু হোক একটুখানি হাসি দিয়ে।</p>
+  <button id="open">একটা ছোট্ট সারপ্রাইজ দেখো 💌</button>
+  <p id="extra" class="message hidden">পুরোনো বছরের সব মনখারাপ পেছনে ফেলে নতুন করে পথচলা শুরু হোক। ভালো থেকো, সুস্থ থেকো—তোমার ২০২৭ হোক অসাধারণ! 💖</p>
+  <div class="foot">Wishing you 365 days of peace, joy & little wonders.</div>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=Math.random();sky.appendChild(s)}
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('extra').classList.remove('hidden');document.getElementById('extra').classList.add('reveal');document.getElementById('open').textContent='শুভ নববর্ষ! ✨';for(let i=0;i<35;i++){const c=document.createElement('span');c.className='confetti';c.textContent=['✦','♡','✧','🌸'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(3+Math.random()*3)+'s';c.style.fontSize=(12+Math.random()*20)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}});
+</script>
+</body>
+</html>
