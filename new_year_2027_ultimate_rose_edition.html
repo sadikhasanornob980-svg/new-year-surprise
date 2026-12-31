@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>Happy New Year 2027 — A Little Magic</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&display=swap');
+:root{--gold:#f4d79b;--gold2:#c99a65;--rose:#ffb8ca;--cream:#fff4e7;--night:#090817;--glass:rgba(255,255,255,.065)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--night);color:var(--cream);font-family:'Hind Siliguri',sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 15% 20%,#55274c 0,transparent 34%),radial-gradient(ellipse at 82% 65%,#23385c 0,transparent 37%),radial-gradient(ellipse at 50% 100%,#38203c 0,transparent 42%),linear-gradient(145deg,#080714,#1a102b 52%,#080d20)}
+body:after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+button{font:inherit}
+#sky,#sparkles,#petal-layer,#fireworks{position:fixed;inset:0;pointer-events:none}
+#sky{z-index:-2;overflow:hidden}
+#sparkles{z-index:-1}
+#fireworks{z-index:15}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff0c7;box-shadow:0 0 9px 2px #f5d79a77;animation:twinkle var(--speed) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.55)}to{opacity:1;transform:scale(1.65)}}
+.aurora{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(70px);opacity:.13;animation:aurora 18s ease-in-out infinite alternate}
+.aurora.a{background:#c35c9a;left:-20vw;top:10vh}.aurora.b{background:#527fc6;right:-20vw;bottom:-15vh;animation-delay:-8s}
+@keyframes aurora{to{transform:translate(12vw,-8vh) scale(1.25)}}
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#56213f 0,#25142e 48%,#080817 100%);transition:opacity 1.5s ease,visibility 1.5s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#rose-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rose{position:absolute;top:-100px;left:var(--x);font-size:var(--size);filter:drop-shadow(0 5px 11px #f05e8755);animation:fall var(--duration) linear var(--delay) forwards;opacity:0}
+@keyframes fall{0%{transform:translate3d(0,-12vh,0) rotate(0) scale(.65);opacity:0}7%{opacity:1}82%{opacity:1}100%{transform:translate3d(var(--drift),116vh,0) rotate(650deg) scale(1.08);opacity:.8}}
+.intro-copy{position:relative;z-index:4;padding:26px 22px;max-width:720px;animation:rise 1.6s both}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:.68rem}
+.intro-copy h1{font:500 clamp(3.2rem,12vw,7rem)/.9 'Cormorant Garamond',serif;margin:23px 0 20px;color:#fff0dc;text-shadow:0 0 45px #ffb8ca55}
+.intro-copy p{color:#ebced9;letter-spacing:.06em;font-size:1rem}
+.enter{margin-top:25px;border:1px solid #f4d79b99;background:linear-gradient(115deg,#f3d89f,#cf987d);color:#29172a;padding:15px 30px;border-radius:50px;letter-spacing:.12em;font-size:.76rem;cursor:pointer;box-shadow:0 0 35px #f3d79b35;transition:.3s}
+.enter:hover{transform:translateY(-3px);box-shadow:0 12px 40px #f3d79b45}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#main{max-width:960px;margin:auto;padding:28px 19px 85px;opacity:0;transform:translateY(20px);transition:1.3s ease}
+#main.show{opacity:1;transform:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e9d0a5;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+.pill{border:1px solid #f4d79b66;border-radius:50px;background:#ffffff0c;color:#f8e6c4;padding:9px 14px;cursor:pointer;backdrop-filter:blur(12px);font-size:.75rem}
+.hero{text-align:center;padding:clamp(58px,13vh,122px) 8px 48px;position:relative}
+.hero:before{content:"";position:absolute;width:min(500px,90vw);height:210px;left:50%;top:50%;transform:translate(-50%,-50%);background:#d77b9a12;filter:blur(55px);border-radius:50%;z-index:-1}
+.stars-label{color:var(--gold);letter-spacing:1.2em;margin-left:1.2em;font-size:1.2rem}
+.hero h2{font:500 clamp(3.5rem,13vw,8rem)/.86 'Cormorant Garamond',serif;margin:27px 0 20px;background:linear-gradient(110deg,#fff4d9,#f4c4d0 48%,#e8c78e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 50px #f7d6a51b}
+.hero .subtitle{color:#e7cbd7;letter-spacing:.1em;font-size:.9rem}
+.rule{height:1px;width:min(180px,45vw);margin:27px auto;background:linear-gradient(90deg,transparent,#e9c58d,transparent)}
+.bn-label{color:#f1d5a1;font-size:.9rem;letter-spacing:.16em}
+.glass{position:relative;margin:0 auto 28px;max-width:720px;padding:clamp(27px,6vw,52px);border:1px solid #f4d6a94d;border-radius:26px;background:linear-gradient(135deg,#ffffff13,#ffffff05);box-shadow:0 25px 90px #0005,inset 0 1px #ffffff20;backdrop-filter:blur(17px);text-align:center;overflow:hidden}
+.glass:before,.glass:after{content:"✦";position:absolute;color:#eacb8c88;font-size:1.1rem}
+.glass:before{top:17px;left:21px}.glass:after{bottom:17px;right:21px}
+.glass h3{font:500 2.25rem 'Cormorant Garamond',serif;color:var(--gold);margin:0 0 17px}
+.glass p{line-height:2;color:#f1dfe2;font-size:1.04rem;margin:0}
+.button-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px auto 46px}
+.action{border:1px solid #f2d5a577;border-radius:50px;padding:12px 22px;color:#f7e7c8;background:#ffffff0b;cursor:pointer;transition:.25s}
+.action.primary{background:linear-gradient(110deg,#f0d49b,#d99b89);color:#281628;border:0}
+.action:hover{transform:translateY(-3px);box-shadow:0 12px 35px #f1c88b25}
+.section-title{text-align:center;margin:70px 0 25px}
+.section-title .kicker{font-size:.68rem;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase}
+.section-title h3{font:500 clamp(2.4rem,7vw,3.7rem) 'Cormorant Garamond',serif;color:#f5dcb0;margin:9px 0}
+.section-title p{color:#d5bdc9;font-size:.9rem;margin:0}
+.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:760px;margin:auto}
+.note{min-height:126px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:20px 17px;border:1px solid #f2d5a344;border-radius:18px;background:linear-gradient(140deg,#ffffff12,#ffffff04);box-shadow:0 15px 40px #0002;overflow:hidden;opacity:0;transform:translateY(18px) scale(.97);animation:noteIn .8s ease forwards;animation-delay:var(--delay)}
+.note:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#e89cb322;filter:blur(25px);left:-30px;top:-40px}
+.note span{position:relative;color:#f5e6d0;font:italic 1.25rem 'Cormorant Garamond',serif;line-height:1.35}
+.note em{display:block;font:normal .8rem 'Hind Siliguri',sans-serif;color:#d8b6c5;margin-top:9px}
+@keyframes noteIn{to{opacity:1;transform:none}}
+.note:nth-child(3n){border-color:#e8b6c566}
+.note:nth-child(4n){background:linear-gradient(145deg,#f1d49b18,#ffffff04)}
+.note-controls{text-align:center;margin:20px 0 10px}
+.quote{max-width:670px;margin:65px auto 30px;text-align:center;color:#f3d9b0;font:italic clamp(1.55rem,5vw,2.55rem)/1.35 'Cormorant Garamond',serif}
+.memory-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:42px auto}
+.memory{min-height:142px;display:grid;place-content:center;text-align:center;padding:16px;border:1px solid #f3d79a38;border-radius:18px;background:linear-gradient(145deg,#ffffff11,#ffffff04)}
+.memory b{font-size:2rem;font-weight:400}.memory small{color:#e4cbd4;margin-top:9px;line-height:1.5}
+.final-wish{text-align:center;margin:60px auto 35px;color:#e8cbd4;line-height:2}
+.final-wish strong{display:block;font:500 2.1rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:10px}
+footer{text-align:center;color:#bca8bc;font-size:.7rem;letter-spacing:.18em;margin-top:65px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,25px);opacity:0;pointer-events:none;background:#25162c;border:1px solid #f3d79a66;border-radius:30px;padding:11px 18px;color:#f8e6c8;z-index:40;transition:.4s;white-space:nowrap;font-size:.85rem;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.notes-grid{grid-template-columns:1fr 1fr}.note{min-height:118px;padding:15px 11px}.note span{font-size:1.1rem}.memory-row{gap:8px}.memory{min-height:128px;padding:10px}.nav{font-size:.61rem}.glass{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* EXTRA DELUXE MOTION LAYERS */
+@keyframes softPulse{0%,100%{filter:drop-shadow(0 0 0 #f3d79a00)}50%{filter:drop-shadow(0 0 14px #f3d79a66)}}
+@keyframes slowFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes shimmerLine{0%{background-position:-220% 0}100%{background-position:220% 0}}
+@keyframes orbitGlow{0%{transform:rotate(0deg) scale(.96);opacity:.22}50%{transform:rotate(180deg) scale(1.06);opacity:.48}100%{transform:rotate(360deg) scale(.96);opacity:.22}}
+@keyframes shootingStar{0%{transform:translate3d(0,0,0) rotate(28deg);opacity:0}12%{opacity:.9}80%{opacity:.8}100%{transform:translate3d(-42vw,42vh,0) rotate(28deg);opacity:0}}
+@keyframes noteGlow{0%,100%{box-shadow:0 12px 35px #0002, inset 0 1px #ffffff12}50%{box-shadow:0 16px 42px #d78ba51c,inset 0 1px #ffffff28}}
+@keyframes roseBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes goldSweep{0%{background-position:180% 0}100%{background-position:-180% 0}}
+.hero h2{background-size:220% auto;animation:goldSweep 10s linear infinite}
+.glass{animation:noteGlow 7s ease-in-out infinite}
+.glass h3{animation:softPulse 5s ease-in-out infinite}
+.stars-label{animation:slowFloat 5s ease-in-out infinite}
+.note{animation-name:noteIn,noteGlow;animation-duration:.8s,7s;animation-timing-function:ease, ease-in-out;animation-iteration-count:1,infinite}
+.note:nth-child(odd){animation-delay:var(--delay),1s}
+.note:nth-child(even){animation-delay:var(--delay),3s}
+.memory b{display:inline-block;animation:slowFloat 4s ease-in-out infinite}
+.memory:nth-child(2) b{animation-delay:-1.2s}.memory:nth-child(3) b{animation-delay:-2.4s}
+.action.primary{background-size:180% 100%;background-image:linear-gradient(110deg,#f0d49b,#f8e6c0,#d99b89);transition:transform .25s,box-shadow .25s}
+.action.primary:hover{background-position:100% 0}
+.enter{position:relative;overflow:hidden}
+.enter:after{content:"";position:absolute;inset:-2px;background:linear-gradient(110deg,transparent 20%,#fff9 48%,transparent 75%);transform:translateX(-120%);animation:goldSweep 5s ease-in-out infinite}
+.note:focus-within,.action:focus-visible,.pill:focus-visible,.enter:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#shooting-stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.shooting{position:absolute;top:var(--top);right:-10%;width:100px;height:1px;background:linear-gradient(90deg,transparent,#fff2c8,transparent);box-shadow:0 0 7px #fff0c8;transform:rotate(28deg);animation:shootingStar var(--speed) linear var(--delay) infinite}
+.hero .subtitle{animation:softPulse 8s ease-in-out infinite}
+.final-wish strong{display:inline-block;animation:slowFloat 5s ease-in-out infinite}
+@media(max-width:560px){.note{animation-duration:.8s,9s}.glass{animation-duration:10s}}
+
+</style>
+</head>
+<body>
+<div id="sky"><div class="aurora a"></div><div class="aurora b"></div></div>
+<div id="sparkles"></div><div id="shooting-stars"></div><div id="petal-layer"></div><canvas id="fireworks"></canvas>
+<section id="intro">
+ <div id="rose-rain"></div>
+ <div class="intro-copy">
+  <div class="eyebrow">A little magic for a new beginning</div>
+  <h1>Something<br>Beautiful Awaits</h1>
+  <p>একটু থামো… তোমার জন্য সাজানো আছে এক মুঠো গোলাপ আর নতুন বছরের শুভেচ্ছা।</p>
+  <button class="enter" id="enter">OPEN YOUR SURPRISE&nbsp; ✧</button>
+ </div>
+</section>
+<main id="main">
+ <div class="nav"><span>✦ A NEW CHAPTER · 2027</span><button class="pill" id="music">♫ Music: Off</button></div>
+ <section class="hero">
+  <div class="stars-label">✧ ✦ ✧</div>
+  <h2>Happy New<br>Year 2027</h2>
+  <div class="subtitle">A year of light, wonder & beautiful moments</div>
+  <div class="rule"></div><div class="bn-label">নতুন বছরের আন্তরিক শুভেচ্ছা</div>
+ </section>
+ <section class="glass">
+  <h3>A Wish For You</h3>
+  <p>নতুন বছর তোমার জীবনে নিয়ে আসুক আলো, শান্তি আর অসংখ্য সুন্দর মুহূর্ত। প্রতিটি নতুন সকাল হোক নতুন আশার গল্প। স্বপ্নগুলো ধীরে ধীরে সত্যি হোক, আর ছোট ছোট আনন্দে ভরে উঠুক প্রতিটি দিন।</p>
+ </section>
+ <div class="button-row">
+  <button class="action primary" id="reveal">Reveal a little surprise ✧</button>
+  <button class="action" id="wish">Make a wish ✨</button>
+ </div>
+ <section class="glass" id="secret" hidden>
+  <h3>A Little Note</h3>
+  <p>তোমার আগামী দিনগুলো হোক আরও উজ্জ্বল, আরও অর্থপূর্ণ, আর মনে রাখার মতো সুন্দর। নিজের মতো করে ভালো থেকো—এই কামনাই রইল। ♡</p>
+ </section>
+ <section>
+  <div class="section-title"><div class="kicker">A few little reminders</div><h3>Short Notes For You</h3><p>ছোট্ট কিছু কথা, নতুন বছরের জন্য।</p></div>
+  <div class="notes-grid" id="notes"></div>
+  <div class="note-controls"><button class="action" id="more-notes">Show more little notes ✧</button></div>
+ </section>
+ <div class="quote">“May your days be touched by wonder,<br>and your heart always find its light.”</div>
+ <div class="memory-row">
+  <div class="memory"><b>🌹</b><small>Beautiful beginnings</small></div>
+  <div class="memory"><b>✨</b><small>Endless possibilities</small></div>
+  <div class="memory"><b>🌙</b><small>Peaceful moments</small></div>
+ </div>
+ <section class="final-wish"><strong>Here’s to 2027</strong>নতুন বছরটা হোক সুন্দর, শান্তিময় এবং স্মরণীয়।<br>সবসময় ভালো থেকো।</section>
+ <div class="button-row"><button class="action primary" id="roses">Send more roses 🌹</button><button class="action" id="firework-button">Light up the sky ✨</button></div>
+ <footer>MADE WITH WARM WISHES · 2027</footer>
+</main>
+<div id="toast">Make a wish. Let the year surprise you. ✨</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const roseSymbols=['🌹','🌹','🌸','🌷','🌺','🥀'];
+ function shower(count=90,target='rose-rain'){
+  const box=$(target);
+  for(let i=0;i<count;i++){
+   const el=document.createElement('span');el.className='rose';el.textContent=roseSymbols[Math.floor(Math.random()*roseSymbols.length)];
+   el.style.setProperty('--x',Math.random()*100+'%');el.style.setProperty('--size',(18+Math.random()*31)+'px');
+   el.style.setProperty('--duration',(4.5+Math.random()*5.5)+'s');el.style.setProperty('--delay',(Math.random()*2.2)+'s');
+   el.style.setProperty('--drift',(Math.random()*180-90)+'px');box.appendChild(el);
+   setTimeout(()=>el.remove(),12500);
+  }
+ }
+ shower(reduced?25:165);setTimeout(()=>shower(reduced?12:75),1500);
+ const streaks=$('shooting-stars');
+ for(let i=0;i<(reduced?2:9);i++){let st=document.createElement('i');st.className='shooting';st.style.setProperty('--top',(Math.random()*65)+'%');st.style.setProperty('--speed',(5+Math.random()*8)+'s');st.style.setProperty('--delay',(Math.random()*9)+'s');streaks.appendChild(st)}
+ const spark=$('sparkles');
+ for(let i=0;i<(reduced?18:85);i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--speed',(1.4+Math.random()*4)+'s');spark.appendChild(s)}
+ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2600)}
+ $('enter').addEventListener('click',()=>{$('intro').classList.add('hide');$('main').classList.add('show');shower(55);setTimeout(()=>fireworkBurst(innerWidth*.5,innerHeight*.3),350);toast('A little garden of good wishes for you. 🌹')});
+ $('reveal').addEventListener('click',()=>{const s=$('secret');s.hidden=!s.hidden;$('reveal').textContent=s.hidden?'Reveal a little surprise ✧':'Hide the little surprise';if(!s.hidden){s.scrollIntoView({behavior:'smooth',block:'center'});shower(25)}});
+ $('wish').addEventListener('click',()=>{shower(35);fireworkBurst(innerWidth*.5,innerHeight*.38);toast('Make a wish. Let the year surprise you. ✨')});
+ $('roses').addEventListener('click',()=>{shower(100,'petal-layer');toast('A whole garden of good wishes! 🌹')});
+ $('firework-button').addEventListener('click',()=>{for(let i=0;i<4;i++)setTimeout(()=>fireworkBurst(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*260);toast('A little sparkle for your new year! ✨')});
+ const notes=[
+  ['May your dreams come true.','তোমার স্বপ্নগুলো সত্যি হোক।'],
+  ['Keep shining, always.','সবসময় নিজের আলোয় উজ্জ্বল থেকো।'],
+  ['A beautiful year awaits you.','সামনে অপেক্ষা করছে সুন্দর একটি বছর।'],
+  ['Choose joy, every day.','প্রতিদিন আনন্দ খুঁজে নিতে ভুলো না।'],
+  ['Let hope lead the way.','আশা তোমার পথ দেখাক।'],
+  ['Small steps, lovely journeys.','ছোট ছোট পদক্ষেপেই সুন্দর পথচলা।'],
+  ['More peace, more magic.','জীবনে আসুক আরও শান্তি, আরও মায়া।'],
+  ['You deserve lovely moments.','তোমার দিনগুলো সুন্দর মুহূর্তে ভরে উঠুক।'],
+  ['Stay kind. Stay golden.','মনটা সুন্দর রেখো, উজ্জ্বল থেকো।'],
+  ['New year, fresh beginnings.','নতুন বছর, নতুন করে শুরু।'],
+  ['May laughter find you often.','হাসি যেন বারবার তোমার কাছে ফিরে আসে।'],
+  ['Make room for wonder.','জীবনে বিস্ময়ের জন্য একটু জায়গা রেখো।'],
+  ['Let kindness be your signature.','তোমার পরিচয় হোক সুন্দর ব্যবহারে।'],
+  ['May calm find your heart.','মনের ভেতর নেমে আসুক প্রশান্তি।'],
+  ['Collect moments, not worries.','দুশ্চিন্তা নয়, সুন্দর মুহূর্ত জমাও।'],
+  ['There is beauty in every beginning.','প্রতিটি শুরুর মাঝেই সৌন্দর্য আছে।'],
+  ['Trust the timing of your journey.','নিজের পথচলার সময়টাকে বিশ্বাস করো।'],
+  ['May good things grow quietly.','নীরবে বেড়ে উঠুক ভালো কিছু।'],
+  ['Keep a little wonder in your eyes.','চোখে রেখো একটু বিস্ময় আর স্বপ্ন।'],
+  ['Let your heart feel at home.','মন খুঁজে পাক আপন ঠিকানা।'],
+  ['A little progress is still progress.','একটু এগোনোও অনেক বড় অগ্রগতি।'],
+  ['May the ordinary feel magical.','সাধারণ দিনেও খুঁজে পাও জাদু।'],
+  ['Breathe in hope, breathe out fear.','আশা বুকে নাও, ভয় ছেড়ে দাও।'],
+  ['May every sunrise bring courage.','প্রতিটি সূর্যোদয় আনুক সাহস।'],
+  ['Keep the memories that make you smile.','যে স্মৃতি হাসায়, সেগুলো আগলে রেখো।'],
+  ['Your story is still unfolding.','তোমার গল্পের সুন্দর অধ্যায়গুলো এখনো বাকি।'],
+  ['May you find reasons to celebrate.','উদযাপনের মতো কারণ খুঁজে পাও প্রতিদিন।'],
+  ['Let peace be your quiet luxury.','প্রশান্তিই হোক তোমার নীরব বিলাসিতা।'],
+  ['Stay curious about tomorrow.','আগামীকাল নিয়ে কৌতূহলী থেকো।'],
+  ['May your efforts bloom beautifully.','তোমার চেষ্টাগুলো সুন্দরভাবে ফুটে উঠুক।'],
+  ['Be proud of how far you have come.','এতদূর আসার জন্য নিজেকে বাহবা দিও।'],
+  ['A softer heart, a stronger spirit.','কোমল মন, দৃঢ় মনোবল।'],
+  ['May laughter visit you every day.','প্রতিদিন হাসি এসে তোমার দরজায় কড়া নাড়ুক।'],
+  ['Let beautiful surprises find you.','সুন্দর চমকগুলো খুঁজে নিক তোমাকে।'],
+  ['Make space for new memories.','নতুন স্মৃতির জন্য জায়গা করে রেখো।'],
+  ['May your path be filled with light.','তোমার পথ আলোয় ভরে উঠুক।'],
+  ['Keep blooming at your own pace.','নিজের গতিতে সুন্দরভাবে বিকশিত হও।'],
+  ['Choose hope, even on quiet days.','নীরব দিনগুলোতেও আশাকে বেছে নিও।'],
+  ['May every chapter feel meaningful.','জীবনের প্রতিটি অধ্যায় অর্থপূর্ণ হোক।'],
+  ['Let your smile stay effortless.','তোমার হাসি থাকুক স্বতঃস্ফূর্ত।'],
+  ['May your world feel a little brighter.','তোমার পৃথিবীটা আরও একটু উজ্জ্বল হোক।'],
+  ['Good things take their own time.','ভালো কিছুর জন্য সময় লাগতেই পারে।'],
+  ['May the little things delight you.','ছোট ছোট বিষয়েও আনন্দ খুঁজে পাও।'],
+  ['Let every day hold a possibility.','প্রতিটি দিন বয়ে আনুক নতুন সম্ভাবনা।'],
+  ['May your courage outgrow your doubts.','সন্দেহকে ছাড়িয়ে বড় হোক তোমার সাহস।'],
+  ['Keep your dreams close.','স্বপ্নগুলোকে হৃদয়ের কাছে রেখো।'],
+  ['May your kindness return to you.','তোমার সদয়তা ফিরে আসুক তোমার কাছেই।'],
+  ['Find magic in the little details.','ছোট ছোট খুঁটিনাটিতেও জাদু খুঁজে নাও।'],
+  ['May this year surprise you kindly.','এই বছর তোমাকে দিক সুন্দর সব চমক।'],
+  ['Be gentle with your own journey.','নিজের পথচলার প্রতিও কোমল থেকো।'],
+  ['May hope be louder than worry.','দুশ্চিন্তার চেয়ে আশার কণ্ঠ জোরালো হোক।'],
+  ['Let your best days meet you ahead.','সামনেই অপেক্ষা করুক তোমার সেরা দিনগুলো।'],
+  ['Keep choosing what makes you grow.','যা তোমাকে এগিয়ে নেয়, সেটাই বেছে নিও।'],
+  ['May your plans find their wings.','তোমার পরিকল্পনাগুলো ডানা মেলে উড়ুক।'],
+  ['A peaceful mind is a precious gift.','শান্ত মন এক অমূল্য উপহার।'],
+  ['May your days have golden moments.','দিনগুলো ভরে উঠুক সোনালি মুহূর্তে।'],
+  ['Let every ending make room for hope.','প্রতিটি শেষ নতুন আশার জায়গা করে দিক।'],
+  ['You can begin again, beautifully.','আবারও সুন্দরভাবে শুরু করা যায়।'],
+  ['May good news find your door.','সুন্দর খবর এসে কড়া নাড়ুক তোমার দরজায়।'],
+  ['Keep a little sparkle in your soul.','মনের ভেতর একটু ঝিলিক বাঁচিয়ে রেখো।'],
+  ['May you feel proud and peaceful.','নিজের ওপর গর্ব আর মনে শান্তি থাকুক।'],
+  ['Let the new year be kind to you.','নতুন বছর তোমার প্রতি সদয় হোক।'],
+  ['May your quiet wishes come true.','নীরবে লালন করা ইচ্ছেগুলো পূরণ হোক।'],
+  ['Keep making beautiful memories.','সুন্দর স্মৃতি তৈরি করে যেতে থাকো।'],
+  ['May your days feel lighter.','তোমার দিনগুলো আরও হালকা ও স্বস্তির হোক।'],
+  ['There is always a new possibility.','সবসময়ই নতুন কোনো সম্ভাবনা থাকে।'],
+  ['Let your heart stay hopeful.','তোমার মন আশায় ভরে থাকুক।'],
+  ['May your efforts meet opportunity.','তোমার চেষ্টার সঙ্গে সুযোগের দেখা হোক।'],
+  ['Make this year your own story.','এই বছরটাকে নিজের সুন্দর গল্প বানাও।'],
+  ['May beauty find you in simple things.','সাধারণ বিষয়েও সৌন্দর্য খুঁজে পাও।'],
+  ['Keep walking toward the light.','আলোর দিকে এগিয়ে যেতে থাকো।'],
+  ['May every month bring a reason to smile.','প্রতিটি মাসে থাকুক হাসির একটি কারণ।']
+
+
+ ];
+ let shown=0;
+ function addNotes(amount=6){
+  const box=$('notes');
+  notes.slice(shown,shown+amount).forEach((n,i)=>{
+   const card=document.createElement('div');card.className='note';card.style.setProperty('--delay',(i*.12)+'s');
+   const span=document.createElement('span');span.textContent=n[0];
+   const em=document.createElement('em');em.textContent=n[1];span.appendChild(em);card.appendChild(span);box.appendChild(card);
+  });
+  shown=Math.min(shown+amount,notes.length);
+  if(shown>=notes.length){$('more-notes').textContent='All little notes revealed ✧';$('more-notes').disabled=true}
+ }
+ addNotes(6);
+ $('more-notes').addEventListener('click',()=>{addNotes(6);if(shown>=notes.length)toast('All the little notes are here. ♡')});
+ // Original ambient melody synthesized locally with Web Audio; no audio file or copyrighted recording.
+ let audio=null,master=null,playing=false,loop=null,noteIndex=0;
+ const melody=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23,246.94,311.13,369.99,493.88];
+ function playTone(freq,when,duration=2.3,volume=.13){
+  const osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();
+  osc.type='sine';osc.frequency.setValueAtTime(freq,when);filter.type='lowpass';filter.frequency.value=1450;
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.05);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.05);
+ }
+ function musicStep(){const t=audio.currentTime+.03,root=melody[noteIndex%melody.length];playTone(root,t,2.4,.11);playTone(root*1.25,t+.18,2.1,.055);playTone(root*1.5,t+.4,1.9,.045);if(noteIndex%4===0)playTone(root*.5,t+.05,3,.035);noteIndex++}
+ async function startMusic(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('This browser does not support audio.');return}
+  if(!audio){audio=new AC();master=audio.createGain();master.gain.value=.0001;master.connect(audio.destination)}
+  await audio.resume();master.gain.cancelScheduledValues(audio.currentTime);master.gain.setTargetAtTime(.8,audio.currentTime,.7);
+  musicStep();loop=setInterval(musicStep,1450);playing=true;$('music').textContent='♫ Music: On';
+ }
+ function stopMusic(){if(audio&&master)master.gain.setTargetAtTime(.0001,audio.currentTime,.25);clearInterval(loop);playing=false;$('music').textContent='♫ Music: Off'}
+ $('music').addEventListener('click',()=>playing?stopMusic():startMusic());
+ // Lightweight canvas fireworks with glowing particles.
+ const canvas=$('fireworks'),ctx=canvas.getContext('2d');let W=0,H=0,particles=[];
+ function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+ addEventListener('resize',resize);resize();
+ function fireworkBurst(x,y){
+  if(reduced)return;const hue=35+Math.random()*45;
+  for(let i=0;i<58;i++){const a=Math.PI*2*i/58+Math.random()*.08,s=1.2+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*35,max:100,hue,size:1+Math.random()*2})}
+ }
+ function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.vy*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsla(${p.hue},85%,75%,1)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+ }
+ animate();
+})();
+</script>
+
+<style>
+/* EXTENDED PALETTE REFERENCE — optional future theme tuning
+ * Tone 001: midnight plum #190d1d; soft champagne #ddbf88; rose mist #d3889c.
+ * Tone 002: midnight plum #1a0e1e; soft champagne #dec089; rose mist #d4899d.
+ * Tone 003: midnight plum #1b0f1f; soft champagne #dfc18a; rose mist #d58a9e.
+ * Tone 004: midnight plum #1c1020; soft champagne #e0c28b; rose mist #d68b9f.
+ * Tone 005: midnight plum #1d1121; soft champagne #e1c38c; rose mist #d78ca0.
+ * Tone 006: midnight plum #1e1222; soft champagne #e2c48d; rose mist #d88da1.
+ * Tone 007: midnight plum #1f1323; soft champagne #e3c58e; rose mist #d98ea2.
+ * Tone 008: midnight plum #201424; soft champagne #e4c68f; rose mist #da8fa3.
+ * Tone 009: midnight plum #211525; soft champagne #e5c790; rose mist #db90a4.
+ * Tone 010: midnight plum #221626; soft champagne #e6c891; rose mist #dc91a5.
+ * Tone 011: midnight plum #231727; soft champagne #e7c992; rose mist #dd92a6.
+ * Tone 012: midnight plum #241828; soft champagne #e8ca93; rose mist #de93a7.
+ * Tone 013: midnight plum #251929; soft champagne #e9cb94; rose mist #df94a8.
+ * Tone 014: midnight plum #261a2a; soft champagne #eacc95; rose mist #e095a9.
+ * Tone 015: midnight plum #271b2b; soft champagne #ebcd96; rose mist #e196aa.
+ * Tone 016: midnight plum #281c2c; soft champagne #ecce97; rose mist #e297ab.
+ * Tone 017: midnight plum #291d2d; soft champagne #edcf98; rose mist #e398ac.
+ * Tone 018: midnight plum #2a1e2e; soft champagne #eed099; rose mist #e499ad.
+ * Tone 019: midnight plum #2b1f2f; soft champagne #efd19a; rose mist #e59aae.
+ * Tone 020: midnight plum #2c0c30; soft champagne #f0d29b; rose mist #e69baf.
+ * Tone 021: midnight plum #2d0d31; soft champagne #f1d39c; rose mist #e79cb0.
+ * Tone 022: midnight plum #2e0e32; soft champagne #f2d49d; rose mist #e89db1.
+ * Tone 023: midnight plum #2f0f33; soft champagne #f3d59e; rose mist #e99eb2.
+ * Tone 024: midnight plum #301034; soft champagne #f4d69f; rose mist #ea9fb3.
+ * Tone 025: midnight plum #311135; soft champagne #f5d7a0; rose mist #eba0b4.
+ * Tone 026: midnight plum #321236; soft champagne #f6d8a1; rose mist #eca1b5.
+ * Tone 027: midnight plum #331337; soft champagne #f7d9a2; rose mist #eda2b6.
+ * Tone 028: midnight plum #341438; soft champagne #f8daa3; rose mist #eea3b7.
+ * Tone 029: midnight plum #351539; soft champagne #f9dba4; rose mist #efa4b8.
+ * Tone 030: midnight plum #36163a; soft champagne #dcdca5; rose mist #f0a5b9.
+ * Tone 031: midnight plum #37173b; soft champagne #dddda6; rose mist #f1a6ba.
+ * Tone 032: midnight plum #18183c; soft champagne #dedea7; rose mist #f2a7bb.
+ * Tone 033: midnight plum #19193d; soft champagne #dfdfa8; rose mist #f3a8bc.
+ * Tone 034: midnight plum #1a1a3e; soft champagne #e0e0a9; rose mist #f4a9bd.
+ * Tone 035: midnight plum #1b1b3f; soft champagne #e1beaa; rose mist #f5aabe.
+ * Tone 036: midnight plum #1c1c1c; soft champagne #e2bfab; rose mist #f6abbf.
+ * Tone 037: midnight plum #1d1d1d; soft champagne #e3c0ac; rose mist #f7acc0.
+ * Tone 038: midnight plum #1e1e1e; soft champagne #e4c1ad; rose mist #f8adc1.
+ * Tone 039: midnight plum #1f1f1f; soft champagne #e5c2ae; rose mist #f9aec2.
+ * Tone 040: midnight plum #200c20; soft champagne #e6c3af; rose mist #d2afc3.
+ * Tone 041: midnight plum #210d21; soft champagne #e7c4b0; rose mist #d3b0c4.
+ * Tone 042: midnight plum #220e22; soft champagne #e8c5b1; rose mist #d4b1c5.
+ * Tone 043: midnight plum #230f23; soft champagne #e9c6b2; rose mist #d5b2c6.
+ * Tone 044: midnight plum #241024; soft champagne #eac7b3; rose mist #d6b3c7.
+ * Tone 045: midnight plum #251125; soft champagne #ebc887; rose mist #d787c8.
+ * Tone 046: midnight plum #261226; soft champagne #ecc988; rose mist #d888c9.
+ * Tone 047: midnight plum #271327; soft champagne #edca89; rose mist #d989ca.
+ * Tone 048: midnight plum #281428; soft champagne #eecb8a; rose mist #da8acb.
+ * Tone 049: midnight plum #291529; soft champagne #efcc8b; rose mist #db8bcc.
+ * Tone 050: midnight plum #2a162a; soft champagne #f0cd8c; rose mist #dc8c9b.
+ * Tone 051: midnight plum #2b172b; soft champagne #f1ce8d; rose mist #dd8d9c.
+ * Tone 052: midnight plum #2c182c; soft champagne #f2cf8e; rose mist #de8e9d.
+ * Tone 053: midnight plum #2d192d; soft champagne #f3d08f; rose mist #df8f9e.
+ * Tone 054: midnight plum #2e1a2e; soft champagne #f4d190; rose mist #e0909f.
+ * Tone 055: midnight plum #2f1b2f; soft champagne #f5d291; rose mist #e191a0.
+ * Tone 056: midnight plum #301c30; soft champagne #f6d392; rose mist #e292a1.
+ * Tone 057: midnight plum #311d31; soft champagne #f7d493; rose mist #e393a2.
+ * Tone 058: midnight plum #321e32; soft champagne #f8d594; rose mist #e494a3.
+ * Tone 059: midnight plum #331f33; soft champagne #f9d695; rose mist #e595a4.
+ * Tone 060: midnight plum #340c34; soft champagne #dcd796; rose mist #e696a5.
+ * Tone 061: midnight plum #350d35; soft champagne #ddd897; rose mist #e797a6.
+ * Tone 062: midnight plum #360e36; soft champagne #ded998; rose mist #e898a7.
+ * Tone 063: midnight plum #370f37; soft champagne #dfda99; rose mist #e999a8.
+ * Tone 064: midnight plum #181038; soft champagne #e0db9a; rose mist #ea9aa9.
+ * Tone 065: midnight plum #191139; soft champagne #e1dc9b; rose mist #eb9baa.
+ * Tone 066: midnight plum #1a123a; soft champagne #e2dd9c; rose mist #ec9cab.
+ * Tone 067: midnight plum #1b133b; soft champagne #e3de9d; rose mist #ed9dac.
+ * Tone 068: midnight plum #1c143c; soft champagne #e4df9e; rose mist #ee9ead.
+ * Tone 069: midnight plum #1d153d; soft champagne #e5e09f; rose mist #ef9fae.
+ * Tone 070: midnight plum #1e163e; soft champagne #e6bea0; rose mist #f0a0af.
+ * Tone 071: midnight plum #1f173f; soft champagne #e7bfa1; rose mist #f1a1b0.
+ * Tone 072: midnight plum #20181c; soft champagne #e8c0a2; rose mist #f2a2b1.
+ * Tone 073: midnight plum #21191d; soft champagne #e9c1a3; rose mist #f3a3b2.
+ * Tone 074: midnight plum #221a1e; soft champagne #eac2a4; rose mist #f4a4b3.
+ * Tone 075: midnight plum #231b1f; soft champagne #ebc3a5; rose mist #f5a5b4.
+ * Tone 076: midnight plum #241c20; soft champagne #ecc4a6; rose mist #f6a6b5.
+ * Tone 077: midnight plum #251d21; soft champagne #edc5a7; rose mist #f7a7b6.
+ * Tone 078: midnight plum #261e22; soft champagne #eec6a8; rose mist #f8a8b7.
+ * Tone 079: midnight plum #271f23; soft champagne #efc7a9; rose mist #f9a9b8.
+ * Tone 080: midnight plum #280c24; soft champagne #f0c8aa; rose mist #d2aab9.
+ * Tone 081: midnight plum #290d25; soft champagne #f1c9ab; rose mist #d3abba.
+ * Tone 082: midnight plum #2a0e26; soft champagne #f2caac; rose mist #d4acbb.
+ * Tone 083: midnight plum #2b0f27; soft champagne #f3cbad; rose mist #d5adbc.
+ * Tone 084: midnight plum #2c1028; soft champagne #f4ccae; rose mist #d6aebd.
+ * Tone 085: midnight plum #2d1129; soft champagne #f5cdaf; rose mist #d7afbe.
+ * Tone 086: midnight plum #2e122a; soft champagne #f6ceb0; rose mist #d8b0bf.
+ * Tone 087: midnight plum #2f132b; soft champagne #f7cfb1; rose mist #d9b1c0.
+ * Tone 088: midnight plum #30142c; soft champagne #f8d0b2; rose mist #dab2c1.
+ * Tone 089: midnight plum #31152d; soft champagne #f9d1b3; rose mist #dbb3c2.
+ * Tone 090: midnight plum #32162e; soft champagne #dcd287; rose mist #dc87c3.
+ * Tone 091: midnight plum #33172f; soft champagne #ddd388; rose mist #dd88c4.
+ * Tone 092: midnight plum #341830; soft champagne #ded489; rose mist #de89c5.
+ * Tone 093: midnight plum #351931; soft champagne #dfd58a; rose mist #df8ac6.
+ * Tone 094: midnight plum #361a32; soft champagne #e0d68b; rose mist #e08bc7.
+ * Tone 095: midnight plum #371b33; soft champagne #e1d78c; rose mist #e18cc8.
+ * Tone 096: midnight plum #181c34; soft champagne #e2d88d; rose mist #e28dc9.
+ * Tone 097: midnight plum #191d35; soft champagne #e3d98e; rose mist #e38eca.
+ * Tone 098: midnight plum #1a1e36; soft champagne #e4da8f; rose mist #e48fcb.
+ * Tone 099: midnight plum #1b1f37; soft champagne #e5db90; rose mist #e590cc.
+ * Tone 100: midnight plum #1c0c38; soft champagne #e6dc91; rose mist #e6919b.
+ * Tone 101: midnight plum #1d0d39; soft champagne #e7dd92; rose mist #e7929c.
+ * Tone 102: midnight plum #1e0e3a; soft champagne #e8de93; rose mist #e8939d.
+ * Tone 103: midnight plum #1f0f3b; soft champagne #e9df94; rose mist #e9949e.
+ * Tone 104: midnight plum #20103c; soft champagne #eae095; rose mist #ea959f.
+ * Tone 105: midnight plum #21113d; soft champagne #ebbe96; rose mist #eb96a0.
+ * Tone 106: midnight plum #22123e; soft champagne #ecbf97; rose mist #ec97a1.
+ * Tone 107: midnight plum #23133f; soft champagne #edc098; rose mist #ed98a2.
+ * Tone 108: midnight plum #24141c; soft champagne #eec199; rose mist #ee99a3.
+ * Tone 109: midnight plum #25151d; soft champagne #efc29a; rose mist #ef9aa4.
+ * Tone 110: midnight plum #26161e; soft champagne #f0c39b; rose mist #f09ba5.
+ * Tone 111: midnight plum #27171f; soft champagne #f1c49c; rose mist #f19ca6.
+ * Tone 112: midnight plum #281820; soft champagne #f2c59d; rose mist #f29da7.
+ * Tone 113: midnight plum #291921; soft champagne #f3c69e; rose mist #f39ea8.
+ * Tone 114: midnight plum #2a1a22; soft champagne #f4c79f; rose mist #f49fa9.
+ * Tone 115: midnight plum #2b1b23; soft champagne #f5c8a0; rose mist #f5a0aa.
+ * Tone 116: midnight plum #2c1c24; soft champagne #f6c9a1; rose mist #f6a1ab.
+ * Tone 117: midnight plum #2d1d25; soft champagne #f7caa2; rose mist #f7a2ac.
+ * Tone 118: midnight plum #2e1e26; soft champagne #f8cba3; rose mist #f8a3ad.
+ * Tone 119: midnight plum #2f1f27; soft champagne #f9cca4; rose mist #f9a4ae.
+ * Tone 120: midnight plum #300c28; soft champagne #dccda5; rose mist #d2a5af.
+ * Tone 121: midnight plum #310d29; soft champagne #ddcea6; rose mist #d3a6b0.
+ * Tone 122: midnight plum #320e2a; soft champagne #decfa7; rose mist #d4a7b1.
+ * Tone 123: midnight plum #330f2b; soft champagne #dfd0a8; rose mist #d5a8b2.
+ * Tone 124: midnight plum #34102c; soft champagne #e0d1a9; rose mist #d6a9b3.
+ * Tone 125: midnight plum #35112d; soft champagne #e1d2aa; rose mist #d7aab4.
+ * Tone 126: midnight plum #36122e; soft champagne #e2d3ab; rose mist #d8abb5.
+ * Tone 127: midnight plum #37132f; soft champagne #e3d4ac; rose mist #d9acb6.
+ * Tone 128: midnight plum #181430; soft champagne #e4d5ad; rose mist #daadb7.
+ * Tone 129: midnight plum #191531; soft champagne #e5d6ae; rose mist #dbaeb8.
+ * Tone 130: midnight plum #1a1632; soft champagne #e6d7af; rose mist #dcafb9.
+ * Tone 131: midnight plum #1b1733; soft champagne #e7d8b0; rose mist #ddb0ba.
+ * Tone 132: midnight plum #1c1834; soft champagne #e8d9b1; rose mist #deb1bb.
+ * Tone 133: midnight plum #1d1935; soft champagne #e9dab2; rose mist #dfb2bc.
+ * Tone 134: midnight plum #1e1a36; soft champagne #eadbb3; rose mist #e0b3bd.
+ * Tone 135: midnight plum #1f1b37; soft champagne #ebdc87; rose mist #e187be.
+ * Tone 136: midnight plum #201c38; soft champagne #ecdd88; rose mist #e288bf.
+ * Tone 137: midnight plum #211d39; soft champagne #edde89; rose mist #e389c0.
+ * Tone 138: midnight plum #221e3a; soft champagne #eedf8a; rose mist #e48ac1.
+ * Tone 139: midnight plum #231f3b; soft champagne #efe08b; rose mist #e58bc2.
+ * Tone 140: midnight plum #240c3c; soft champagne #f0be8c; rose mist #e68cc3.
+ * Tone 141: midnight plum #250d3d; soft champagne #f1bf8d; rose mist #e78dc4.
+ * Tone 142: midnight plum #260e3e; soft champagne #f2c08e; rose mist #e88ec5.
+ * Tone 143: midnight plum #270f3f; soft champagne #f3c18f; rose mist #e98fc6.
+ * Tone 144: midnight plum #28101c; soft champagne #f4c290; rose mist #ea90c7.
+ * Tone 145: midnight plum #29111d; soft champagne #f5c391; rose mist #eb91c8.
+ * Tone 146: midnight plum #2a121e; soft champagne #f6c492; rose mist #ec92c9.
+ * Tone 147: midnight plum #2b131f; soft champagne #f7c593; rose mist #ed93ca.
+ * Tone 148: midnight plum #2c1420; soft champagne #f8c694; rose mist #ee94cb.
+ * Tone 149: midnight plum #2d1521; soft champagne #f9c795; rose mist #ef95cc.
+ * Tone 150: midnight plum #2e1622; soft champagne #dcc896; rose mist #f0969b.
+ * Tone 151: midnight plum #2f1723; soft champagne #ddc997; rose mist #f1979c.
+ * Tone 152: midnight plum #301824; soft champagne #deca98; rose mist #f2989d.
+ * Tone 153: midnight plum #311925; soft champagne #dfcb99; rose mist #f3999e.
+ * Tone 154: midnight plum #321a26; soft champagne #e0cc9a; rose mist #f49a9f.
+ * Tone 155: midnight plum #331b27; soft champagne #e1cd9b; rose mist #f59ba0.
+ * Tone 156: midnight plum #341c28; soft champagne #e2ce9c; rose mist #f69ca1.
+ * Tone 157: midnight plum #351d29; soft champagne #e3cf9d; rose mist #f79da2.
+ * Tone 158: midnight plum #361e2a; soft champagne #e4d09e; rose mist #f89ea3.
+ * Tone 159: midnight plum #371f2b; soft champagne #e5d19f; rose mist #f99fa4.
+ * Tone 160: midnight plum #180c2c; soft champagne #e6d2a0; rose mist #d2a0a5.
+ * Tone 161: midnight plum #190d2d; soft champagne #e7d3a1; rose mist #d3a1a6.
+ * Tone 162: midnight plum #1a0e2e; soft champagne #e8d4a2; rose mist #d4a2a7.
+ * Tone 163: midnight plum #1b0f2f; soft champagne #e9d5a3; rose mist #d5a3a8.
+ * Tone 164: midnight plum #1c1030; soft champagne #ead6a4; rose mist #d6a4a9.
+ * Tone 165: midnight plum #1d1131; soft champagne #ebd7a5; rose mist #d7a5aa.
+ * Tone 166: midnight plum #1e1232; soft champagne #ecd8a6; rose mist #d8a6ab.
+ * Tone 167: midnight plum #1f1333; soft champagne #edd9a7; rose mist #d9a7ac.
+ * Tone 168: midnight plum #201434; soft champagne #eedaa8; rose mist #daa8ad.
+ * Tone 169: midnight plum #211535; soft champagne #efdba9; rose mist #dba9ae.
+ * Tone 170: midnight plum #221636; soft champagne #f0dcaa; rose mist #dcaaaf.
+ * Tone 171: midnight plum #231737; soft champagne #f1ddab; rose mist #ddabb0.
+ * Tone 172: midnight plum #241838; soft champagne #f2deac; rose mist #deacb1.
+ * Tone 173: midnight plum #251939; soft champagne #f3dfad; rose mist #dfadb2.
+ * Tone 174: midnight plum #261a3a; soft champagne #f4e0ae; rose mist #e0aeb3.
+ * Tone 175: midnight plum #271b3b; soft champagne #f5beaf; rose mist #e1afb4.
+ * Tone 176: midnight plum #281c3c; soft champagne #f6bfb0; rose mist #e2b0b5.
+ * Tone 177: midnight plum #291d3d; soft champagne #f7c0b1; rose mist #e3b1b6.
+ * Tone 178: midnight plum #2a1e3e; soft champagne #f8c1b2; rose mist #e4b2b7.
+ * Tone 179: midnight plum #2b1f3f; soft champagne #f9c2b3; rose mist #e5b3b8.
+ * Tone 180: midnight plum #2c0c1c; soft champagne #dcc387; rose mist #e687b9.
+ * Tone 181: midnight plum #2d0d1d; soft champagne #ddc488; rose mist #e788ba.
+ * Tone 182: midnight plum #2e0e1e; soft champagne #dec589; rose mist #e889bb.
+ * Tone 183: midnight plum #2f0f1f; soft champagne #dfc68a; rose mist #e98abc.
+ * Tone 184: midnight plum #301020; soft champagne #e0c78b; rose mist #ea8bbd.
+ * Tone 185: midnight plum #311121; soft champagne #e1c88c; rose mist #eb8cbe.
+ * Tone 186: midnight plum #321222; soft champagne #e2c98d; rose mist #ec8dbf.
+ * Tone 187: midnight plum #331323; soft champagne #e3ca8e; rose mist #ed8ec0.
+ * Tone 188: midnight plum #341424; soft champagne #e4cb8f; rose mist #ee8fc1.
+ * Tone 189: midnight plum #351525; soft champagne #e5cc90; rose mist #ef90c2.
+ * Tone 190: midnight plum #361626; soft champagne #e6cd91; rose mist #f091c3.
+ * Tone 191: midnight plum #371727; soft champagne #e7ce92; rose mist #f192c4.
+ * Tone 192: midnight plum #181828; soft champagne #e8cf93; rose mist #f293c5.
+ * Tone 193: midnight plum #191929; soft champagne #e9d094; rose mist #f394c6.
+ * Tone 194: midnight plum #1a1a2a; soft champagne #ead195; rose mist #f495c7.
+ * Tone 195: midnight plum #1b1b2b; soft champagne #ebd296; rose mist #f596c8.
+ * Tone 196: midnight plum #1c1c2c; soft champagne #ecd397; rose mist #f697c9.
+ * Tone 197: midnight plum #1d1d2d; soft champagne #edd498; rose mist #f798ca.
+ * Tone 198: midnight plum #1e1e2e; soft champagne #eed599; rose mist #f899cb.
+ * Tone 199: midnight plum #1f1f2f; soft champagne #efd69a; rose mist #f99acc.
+ * Tone 200: midnight plum #200c30; soft champagne #f0d79b; rose mist #d29b9b.
+ * Tone 201: midnight plum #210d31; soft champagne #f1d89c; rose mist #d39c9c.
+ * Tone 202: midnight plum #220e32; soft champagne #f2d99d; rose mist #d49d9d.
+ * Tone 203: midnight plum #230f33; soft champagne #f3da9e; rose mist #d59e9e.
+ * Tone 204: midnight plum #241034; soft champagne #f4db9f; rose mist #d69f9f.
+ * Tone 205: midnight plum #251135; soft champagne #f5dca0; rose mist #d7a0a0.
+ * Tone 206: midnight plum #261236; soft champagne #f6dda1; rose mist #d8a1a1.
+ * Tone 207: midnight plum #271337; soft champagne #f7dea2; rose mist #d9a2a2.
+ * Tone 208: midnight plum #281438; soft champagne #f8dfa3; rose mist #daa3a3.
+ * Tone 209: midnight plum #291539; soft champagne #f9e0a4; rose mist #dba4a4.
+ * Tone 210: midnight plum #2a163a; soft champagne #dcbea5; rose mist #dca5a5.
+ * Tone 211: midnight plum #2b173b; soft champagne #ddbfa6; rose mist #dda6a6.
+ * Tone 212: midnight plum #2c183c; soft champagne #dec0a7; rose mist #dea7a7.
+ * Tone 213: midnight plum #2d193d; soft champagne #dfc1a8; rose mist #dfa8a8.
+ * Tone 214: midnight plum #2e1a3e; soft champagne #e0c2a9; rose mist #e0a9a9.
+ * Tone 215: midnight plum #2f1b3f; soft champagne #e1c3aa; rose mist #e1aaaa.
+ * Tone 216: midnight plum #301c1c; soft champagne #e2c4ab; rose mist #e2abab.
+ * Tone 217: midnight plum #311d1d; soft champagne #e3c5ac; rose mist #e3acac.
+ * Tone 218: midnight plum #321e1e; soft champagne #e4c6ad; rose mist #e4adad.
+ * Tone 219: midnight plum #331f1f; soft champagne #e5c7ae; rose mist #e5aeae.
+ * Tone 220: midnight plum #340c20; soft champagne #e6c8af; rose mist #e6afaf.
+ * Tone 221: midnight plum #350d21; soft champagne #e7c9b0; rose mist #e7b0b0.
+ * Tone 222: midnight plum #360e22; soft champagne #e8cab1; rose mist #e8b1b1.
+ * Tone 223: midnight plum #370f23; soft champagne #e9cbb2; rose mist #e9b2b2.
+ * Tone 224: midnight plum #181024; soft champagne #eaccb3; rose mist #eab3b3.
+ * Tone 225: midnight plum #191125; soft champagne #ebcd87; rose mist #eb87b4.
+ * Tone 226: midnight plum #1a1226; soft champagne #ecce88; rose mist #ec88b5.
+ * Tone 227: midnight plum #1b1327; soft champagne #edcf89; rose mist #ed89b6.
+ * Tone 228: midnight plum #1c1428; soft champagne #eed08a; rose mist #ee8ab7.
+ * Tone 229: midnight plum #1d1529; soft champagne #efd18b; rose mist #ef8bb8.
+ * Tone 230: midnight plum #1e162a; soft champagne #f0d28c; rose mist #f08cb9.
+ * Tone 231: midnight plum #1f172b; soft champagne #f1d38d; rose mist #f18dba.
+ * Tone 232: midnight plum #20182c; soft champagne #f2d48e; rose mist #f28ebb.
+ * Tone 233: midnight plum #21192d; soft champagne #f3d58f; rose mist #f38fbc.
+ * Tone 234: midnight plum #221a2e; soft champagne #f4d690; rose mist #f490bd.
+ * Tone 235: midnight plum #231b2f; soft champagne #f5d791; rose mist #f591be.
+ * Tone 236: midnight plum #241c30; soft champagne #f6d892; rose mist #f692bf.
+ * Tone 237: midnight plum #251d31; soft champagne #f7d993; rose mist #f793c0.
+ * Tone 238: midnight plum #261e32; soft champagne #f8da94; rose mist #f894c1.
+ * Tone 239: midnight plum #271f33; soft champagne #f9db95; rose mist #f995c2.
+ * Tone 240: midnight plum #280c34; soft champagne #dcdc96; rose mist #d296c3.
+ */
+</style>
+</body>
+</html>
+<!--
+DELUXE EDITION — DESIGN / EDITING GUIDE
+This page is deliberately self-contained: the rose shower, star field, animated notes,
+fireworks particles and ambient melody are generated by local CSS and JavaScript.
+No external image files, audio files, tracking scripts, or third-party JavaScript libraries
+are required. Google Fonts are an optional typographic enhancement; system fallbacks remain.
+To change the primary greeting, edit the text inside .hero h2.
+To change the main Bengali greeting, edit the paragraph inside the first .glass section.
+Short notes are stored in the notes array in the script as [English, Bengali] pairs.
+To change the color mood, adjust --gold, --rose, --cream and the body background gradients.
+The first screen starts with a dense rose cascade and a second wave for a layered entrance.
+The visitor chooses when to enter the page; the surprise is not forced past the welcome screen.
+The music is an original synthesized ambient pattern generated with Web Audio API oscillators.
+Mobile browsers require a user gesture before audio playback, so music starts from its toggle.
+The fireworks are canvas particles and are intentionally brief, decorative and lightweight.
+The page adapts to narrow screens and honors prefers-reduced-motion accessibility settings.
+All interactive controls are ordinary buttons and remain keyboard-focusable.
+The notes reveal progressively, six at a time, so the section feels like a small discovery.
+The hidden note is optional and can be opened or closed from its reveal control.
+No countdown is included, as requested earlier.
+-->
